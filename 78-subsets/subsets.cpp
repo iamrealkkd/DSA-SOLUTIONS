@@ -1,23 +1,22 @@
 class Solution {
 public:
-    vector<vector<int>> subsets(vector<int>& nums) {
-        int n = nums.size();
-        int p = 1 << n;
+    vector<vector<int>> ans;
+    vector<int> temp;
 
-        vector<vector<int>> ans;
-
-        for(int mask = 0; mask < p; mask++) {
-            vector<int> s;
-
-            for(int bit = 0; bit < n; bit++) {
-                if(mask & (1 << bit)) {
-                    s.push_back(nums[bit]);
-                }
-            }
-
-            ans.push_back(s);
+    void findingSubsets(vector<int>& nums, int idx) {
+        if (idx == nums.size()) {
+            ans.push_back(temp);
+            return;
         }
+        temp.push_back(nums[idx]);
+        findingSubsets(nums, idx + 1);
+        temp.pop_back();
+        findingSubsets(nums, idx + 1);
 
+    }
+
+    vector<vector<int>> subsets(vector<int>& nums) {
+        findingSubsets(nums, 0);
         return ans;
     }
 };
